@@ -89,8 +89,40 @@ public class JobController {
     }
 
     @GetMapping("/jobs")
-    public List<Job> allJobs() {
-        return jobs.findTop200ByOrderByCreatedAtDesc();
+    public List<Job> allJobs(
+            @RequestParam(required = false) String keywords,
+            @RequestParam(required = false) String locations) {
+        List<Job> all = jobs.findAllByOrderByCreatedAtDesc();
+        boolean hasKw = keywords != null && !keywords.isBlank();
+        boolean hasLoc = locations != null && !locations.isBlank();
+        if (!hasKw && !hasLoc) {
+            return all;
+        }
+        List<String> kwTerms = hasKw
+                ? Arrays.stream(keywords.toLowerCase().split("[,;]+")).map(String::trim).filter(s -> !s.isEmpty()).toList()
+                : List.of();
+        List<String> locTerms = hasLoc
+                ? Arrays.stream(locations.toLowerCase().split("[,;]+")).map(String::trim).filter(s -> !s.isEmpty()).toList()
+                : List.of();
+
+        return all.stream().filter(j -> {
+            if (!kwTerms.isEmpty()) {
+                String haystack = (
+                        (j.getTitle() == null ? "" : j.getTitle()) + " " +
+                        (j.getCompany() == null ? "" : j.getCompany()) + " " +
+                        (j.getDescription() == null ? "" : j.getDescription()) + " " +
+                        (j.getSource() == null ? "" : j.getSource())
+                ).toLowerCase();
+                boolean kwMatch = kwTerms.stream().anyMatch(haystack::contains);
+                if (!kwMatch) return false;
+            }
+            if (!locTerms.isEmpty()) {
+                String loc = j.getLocation() == null ? "" : j.getLocation().toLowerCase();
+                boolean locMatch = locTerms.stream().anyMatch(loc::contains);
+                if (!locMatch) return false;
+            }
+            return true;
+        }).toList();
     }
 
     @PostMapping("/jobs/{id}/prepare")

@@ -32,6 +32,6 @@ public class ApiDtos {
         String password
     ) {}
 
-    public record UserDto(Long id, String email, String fullName, Instant createdAt) {}
+    public record UserDto(Long id, String email, String fullName, String role, Instant createdAt) {}
     public record AuthResponse(String token, UserDto user, CandidateProfile profile) {}
 }
