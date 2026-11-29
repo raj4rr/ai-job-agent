@@ -1,0 +1,44 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: ai-job-agent
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/jobagent}
+    username: ${SPRING_DATASOURCE_USERNAME:jobagent}
+    password: ${SPRING_DATASOURCE_PASSWORD:jobagent}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  ai:
+    model:
+      chat: ${AI_PROVIDER:ollama}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_MODEL:qwen2.5:1.5b}
+app:
+  job-sources:
+    jobicy: https://jobicy.com/api/v2/remote-jobs
+    arbeitnow: https://www.arbeitnow.com/api/job-board-api
+  scheduler:
+    enabled: ${JOB_SCHEDULER_ENABLED:false}
+    cron: "0 0 */4 * * *"
+  application:
+    require-approval: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
