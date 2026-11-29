@@ -6,7 +6,6 @@ import java.util.List;
 
 public interface PublicJobSiteRepository extends JpaRepository<PublicJobSite, Long> {
     List<PublicJobSite> findAllByOrderByCreatedAtDesc();
-    List<PublicJobSite> findAllByCreatedByUserIdOrderByCreatedAtDesc(Long createdByUserId);
     List<PublicJobSite> findAllByEnabledTrue();
     List<PublicJobSite> findAllByEnabledTrueAndApprovalStatus(PublicJobSite.ApprovalStatus status);
 }

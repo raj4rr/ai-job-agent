@@ -42,8 +42,11 @@ public class WebJobSearchAgent {
         this.jobSites = jobSites;
     }
 
-    public record SearchCriteria(List<String> keywords, List<String> locations, String employmentType) {}
-    public record AgentResult(int fetched, int saved, Map<String, Integer> bySource, List<Job> jobs) {}
+    public record SearchCriteria(List<String> keywords, List<String> locations, String employmentType) {
+    }
+
+    public record AgentResult(int fetched, int saved, Map<String, Integer> bySource, List<Job> jobs) {
+    }
 
     @Transactional
     public AgentResult searchAndSave(SearchCriteria criteria, CandidateProfile profile) {
