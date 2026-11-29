@@ -25,7 +25,8 @@ public class CompanySiteController {
         this.authService = authService;
     }
 
-    public record CompanySiteRequest(@NotBlank String companyName, @NotBlank String careersUrl, String notes) {}
+    public record CompanySiteRequest(@NotBlank String companyName, @NotBlank String careersUrl, String notes) {
+    }
 
     @GetMapping
     public List<CompanySite> list() {
