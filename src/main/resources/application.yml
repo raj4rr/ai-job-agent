@@ -3,10 +3,22 @@ server:
 spring:
   application:
     name: ai-job-agent
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration
+      - org.springframework.ai.model.ollama.autoconfigure.OllamaEmbeddingAutoConfiguration
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/jobagent}
     username: ${SPRING_DATASOURCE_USERNAME:jobagent}
     password: ${SPRING_DATASOURCE_PASSWORD:jobagent}
+  sql:
+    init:
+      mode: always
+      continue-on-error: true
   jpa:
     hibernate:
       ddl-auto: update
@@ -18,6 +30,12 @@ spring:
   ai:
     model:
       chat: ${AI_PROVIDER:ollama}
+      audio:
+        speech: none
+        transcription: none
+      image: none
+      embedding: none
+      moderation: none
     openai:
       api-key: ${OPENAI_API_KEY:}
       chat:

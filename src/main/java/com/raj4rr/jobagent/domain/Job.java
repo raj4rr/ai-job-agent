@@ -6,14 +6,15 @@ public class Job {
  @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
  @Column(nullable=false) private String source;
  @Column(name="external_id",nullable=false) private String externalId;
- @Column(nullable=false) private String title;
- private String company; private String location; private String employmentType;
- @Column(length=8000) private String description;
- @Column(length=2000) private String url;
+ @Column(nullable=false, length=1000) private String title;
+ private String company; private String location;
+ @Column(length=500) private String employmentType;
+ @Column(columnDefinition="TEXT") private String description;
+ @Column(columnDefinition="TEXT") private String url;
  private String salary;
  private Instant postedAt;
  private Double matchScore;
- @Column(length=3000) private String matchReason;
+ @Column(columnDefinition="TEXT") private String matchReason;
  private Instant createdAt=Instant.now();
  public Long getId(){return id;} public String getSource(){return source;} public void setSource(String v){source=v;}
  public String getExternalId(){return externalId;} public void setExternalId(String v){externalId=v;}

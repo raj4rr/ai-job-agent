@@ -80,6 +80,19 @@ else
   docker compose up -d postgres redis ollama
 fi
 
+# Ensure PostgreSQL column types are updated to TEXT for long job descriptions
+docker compose exec -T postgres psql -U jobagent -d jobagent -c "
+  ALTER TABLE IF EXISTS jobs ALTER COLUMN description TYPE TEXT;
+  ALTER TABLE IF EXISTS jobs ALTER COLUMN match_reason TYPE TEXT;
+  ALTER TABLE IF EXISTS jobs ALTER COLUMN url TYPE TEXT;
+  ALTER TABLE IF EXISTS candidate_profile ALTER COLUMN cv_text TYPE TEXT;
+  ALTER TABLE IF EXISTS job_applications ALTER COLUMN cover_letter TYPE TEXT;
+  ALTER TABLE IF EXISTS job_applications ALTER COLUMN tailored_cv_text TYPE TEXT;
+  CREATE SEQUENCE IF NOT EXISTS candidate_profile_id_seq;
+  ALTER TABLE IF EXISTS candidate_profile ALTER COLUMN id SET DEFAULT nextval('candidate_profile_id_seq');
+  SELECT setval('candidate_profile_id_seq', COALESCE((SELECT MAX(id) FROM candidate_profile), 0) + 1, false);
+" >/dev/null 2>&1 || true
+
 # 2. Wait for Ollama service to become responsive
 echo "Waiting for Ollama to be ready..."
 RETRIES=30
